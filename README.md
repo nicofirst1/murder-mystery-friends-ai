@@ -1,28 +1,26 @@
-# murder-mystery-dinner
+# crimi-at-home
 
-A small Claude skill that designs a complete, solvable murder-mystery ("crimi") dinner for your friends: world and floor plan, suspects, relationships, a hidden killer, per-player timelines with what each one saw, clues, a host guide and a printable PDF kit.
+A Claude skill for writing a murder mystery dinner about **your real friends, in your real home**, where everyone plays an exaggerated version of themselves and the night of the party is the night of the murder.
 
-It is a fork of [juanje/mystery-agents](https://github.com/juanje/mystery-agents) (MIT). The LangChain/LangGraph model layer is gone: **Claude is the model**, and the original code keeps doing what code does best.
+You and Claude co-write it over a week or so:
 
-## What stayed deterministic (from the original)
-- Pydantic models for every stage, so malformed answers are rejected.
-- Floor-plan checks (reachable rooms, two ways between floors).
-- Presence grid and timeline checks: movement along connected rooms, shared events, who can see whom, extra witnesses removed, murder sounds placed, killer tells and thin killer sheets flagged.
-- Deduction-plan checks (holders, sight lines, red herrings) and content rule checks.
-- Retry budgets and routing, a seeded murder method for variety, PDF and ZIP packaging.
+1. **Consent interviews.** Every friend says what their character may hide (debt? a secret romance? the killer?) and what is off limits. Nothing goes in a character without it.
+2. **A skeleton** of seven role slots (spouse, witness, insider, scapegoat, catalyst, killer, unwitting alibi), triangles of secrets and a small non-murder secret for every innocent.
+3. **Your home as the crime scene.** A floor plan, who can see whom, a minute-by-minute timeline of the half hour before the body is found.
+4. **Three envelope rounds**, no detective, no game master: a sealed solution at the end. Physical goals in the real flat ("take back your item from the bedroom drawer unseen").
+5. **A four-layer quality check:** a deterministic checker for doors, sight lines and opportunity; an independent logic reviewer; blind solver agents per round; a simulated table, then one human blind reader.
 
-## How it works
-`mmd brief <stage>` writes the exact system prompt, request and JSON schema the original would have sent to its LLM. Claude answers with JSON, `mmd ingest` validates it, runs the checks, and prints `NEXT:`. Reviews (world, logic, content) are done by a separate agent so the author doesn't grade itself.
+## Use it
+
+Install as a Claude Code plugin from this repo, or copy `skills/crimi-at-home/` into your skills folder. Then ask Claude for a murder mystery about your friends. The workflow lives in [`skills/crimi-at-home/SKILL.md`](skills/crimi-at-home/SKILL.md).
 
 ```bash
-cd skills/murder-mystery-dinner/scripts && uv sync
-uv run python -m mmd init ../../../examples/dogs_mafia.yml ./game
-uv run python -m mmd brief ./game world
+python3 skills/crimi-at-home/scripts/check_game.py skills/crimi-at-home/assets/example_game.json
+python3 tests/test_check_game.py
 ```
-See `skills/murder-mystery-dinner/SKILL.md` for the full loop.
 
-## Example
-`examples/dogs_mafia/` is a complete game (1926 Sicily, a family of dogs, a psychological thriller) with every stage answer. `tests/test_replay.py` replays it through the CLI without any model.
+The checker is plain Python (no dependencies). Printing envelopes needs `markdown` and `weasyprint`: see `scripts/make_pdf.py`.
 
 ## Credits and license
-MIT. Original work by Juanje Ojeda; see LICENSE and NOTICE.md.
+
+MIT. Started as a fork of [juanje/mystery-agents](https://github.com/juanje/mystery-agents) by Juanje Ojeda; see LICENSE and NOTICE.md.

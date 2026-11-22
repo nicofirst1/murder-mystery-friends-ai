@@ -1,0 +1,30 @@
+{
+  "_about": "Fictional example. A small flat; the victim is poisoned in the study at 20:10 by S6, who comes in from the terrace via the bedroom while S7 is in the bathroom. S2 sees S6 on the terrace at 20:12.",
+  "start": "20:00",
+  "end": 20,
+  "rooms": {
+    "hall": {"doors": ["lounge", "kitchen", "study", "bedroom", "bath"], "sees": ["study"]},
+    "lounge": {"doors": ["hall"], "sees": []},
+    "kitchen": {"doors": ["hall"], "sees": []},
+    "study": {"doors": ["hall", "terrace"], "sees": ["hall", "terrace"]},
+    "bedroom": {"doors": ["hall", "terrace"], "sees": ["terrace"]},
+    "terrace": {"doors": ["study", "bedroom"], "sees": ["study", "bedroom"]},
+    "bath": {"doors": ["hall"], "sees": []}
+  },
+  "victim": "V",
+  "killer": "S6",
+  "murder": {"room": "study", "minute": 10},
+  "window": [9, 11],
+  "hidden": [[6, 14]],
+  "witnesses": [["S2", 12]],
+  "timeline": {
+    "V":  [[0, 8, "lounge", "Hosts drinks."], [8, 9, "hall", "Goes to the study."], [9, 20, "study", "Works; poisoned at 20:10."]],
+    "S1": [[0, 5, "lounge", "Drinks."], [5, 6, "hall", "To the kitchen."], [6, 20, "kitchen", "Cooks; oven timer photo at 20:10."]],
+    "S2": [[0, 11, "lounge", "Sofa."], [11, 12, "hall", "Fetches a scarf."], [12, 13, "bedroom", "Sees S6 on the terrace."], [13, 14, "hall", "Back."], [14, 20, "lounge", "Says nothing."]],
+    "S3": [[0, 20, "lounge", "Takes photos all evening."]],
+    "S4": [[0, 20, "lounge", "Argues with everyone."]],
+    "S5": [[0, 20, "lounge", "Calms S4 down."]],
+    "S6": [[0, 5, "lounge", "Drinks."], [5, 6, "hall", "Waits for S7."], [6, 7, "bedroom", "Slips through."], [7, 10, "terrace", "Waits in the dark."], [10, 11, "study", "Poisons the glass."], [11, 14, "terrace", "Back out."], [14, 15, "bedroom", "Crosses back."], [15, 20, "hall", "'I waited here all along.'"]],
+    "S7": [[0, 5, "lounge", "Drinks."], [5, 6, "hall", "To the bathroom."], [6, 15, "bath", "On a long call."], [15, 16, "hall", "Finds S6 waiting."], [16, 20, "lounge", "'S6 was with me.'"]]
+  }
+}
