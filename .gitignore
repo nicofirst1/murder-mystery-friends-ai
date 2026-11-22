@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+game*/
+/tmp/
+
+# Private: our real party (friends, interviews, chat, flat). Never publish.
+party/
+sources/
+.DS_Store

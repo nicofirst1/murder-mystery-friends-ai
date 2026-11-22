@@ -1,0 +1,6 @@
+{
+  "name": "murder-mystery-dinner",
+  "version": "0.1.0",
+  "description": "Create a solvable murder-mystery dinner kit (suspects, timelines, clues, host guide, PDFs) with deterministic fair-play checks.",
+  "license": "MIT"
+}
