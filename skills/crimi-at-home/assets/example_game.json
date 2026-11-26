@@ -1,5 +1,5 @@
 {
-  "_about": "Fictional example. A small flat; the victim is poisoned in the study at 20:10 by S6, who comes in from the terrace via the bedroom while S7 is in the bathroom. S2 sees S6 on the terrace at 20:12.",
+  "_about": "Fictional example. A small flat; the victim is poisoned in the study at 20:10 by S6, who comes in from the terrace via the bedroom while S7 is in the bathroom. S2 sees S6 on the terrace at 20:12. The keys couples, paths and evidence feed scripts/logic.pl; check_game.py ignores them.",
   "start": "20:00",
   "end": 20,
   "rooms": {
@@ -18,7 +18,7 @@
   "hidden": [[6, 14]],
   "witnesses": [["S2", 12]],
   "timeline": {
-    "V":  [[0, 8, "lounge", "Hosts drinks."], [8, 9, "hall", "Goes to the study."], [9, 20, "study", "Works; poisoned at 20:10."]],
+    "V": [[0, 8, "lounge", "Hosts drinks."], [8, 9, "hall", "Goes to the study."], [9, 20, "study", "Works; poisoned at 20:10."]],
     "S1": [[0, 5, "lounge", "Drinks."], [5, 6, "hall", "To the kitchen."], [6, 20, "kitchen", "Cooks; oven timer photo at 20:10."]],
     "S2": [[0, 11, "lounge", "Sofa."], [11, 12, "hall", "Fetches a scarf."], [12, 13, "bedroom", "Sees S6 on the terrace."], [13, 14, "hall", "Back."], [14, 20, "lounge", "Says nothing."]],
     "S3": [[0, 20, "lounge", "Takes photos all evening."]],
@@ -26,5 +26,20 @@
     "S5": [[0, 20, "lounge", "Calms S4 down."]],
     "S6": [[0, 5, "lounge", "Drinks."], [5, 6, "hall", "Waits for S7."], [6, 7, "bedroom", "Slips through."], [7, 10, "terrace", "Waits in the dark."], [10, 11, "study", "Poisons the glass."], [11, 14, "terrace", "Back out."], [14, 15, "bedroom", "Crosses back."], [15, 20, "hall", "'I waited here all along.'"]],
     "S7": [[0, 5, "lounge", "Drinks."], [5, 6, "hall", "To the bathroom."], [6, 15, "bath", "On a long call."], [15, 16, "hall", "Finds S6 waiting."], [16, 20, "lounge", "'S6 was with me.'"]]
-  }
+  },
+  "couples": [["S2", "S3"], ["S4", "S5"], ["S6", "S7"]],
+  "paths": {"witness": "S6", "alibi": "S6", "motive": "S6"},
+  "evidence": [
+    {"id": "death", "round": 1, "by": "public", "kind": "hard", "window": [0, 11], "text": "V dead at his desk, poison in his own glass; his smartwatch shows a heart-rate spike at 20:11."},
+    {"id": "nurse", "round": 2, "by": "S5", "kind": "word", "forced": true, "window": [9, 10], "text": "S5: 'It works fast, two minutes at most.'"},
+    {"id": "sofa_photo", "round": 2, "by": "S3", "kind": "hard", "forced": true, "places": [["S2", "lounge", 10], ["S3", "lounge", 10], ["S4", "lounge", 10], ["S5", "lounge", 10]], "text": "S3's sofa selfie, 20:10: S2, S3, S4 and S5 in the lounge."},
+    {"id": "oven_photo", "round": 2, "by": "S1", "kind": "hard", "forced": true, "places": [["S1", "kitchen", 10]], "text": "S1's photo of the oven timer at 20:10, S1's hand in the shot."},
+    {"id": "terrace_figure", "round": 2, "by": "S2", "kind": "word", "forced": true, "path": "witness", "text": "S2: 'From the bedroom I saw a silhouette on the terrace.'"},
+    {"id": "home_log", "round": 2, "by": "public", "kind": "hard", "path": "alibi", "text": "Home log: bedroom terrace door opened 20:06, closed 20:14."},
+    {"id": "call_screenshot", "round": 3, "by": "S7", "kind": "hard", "forced": true, "places": [["S7", "bath", 10]], "text": "S7's call log 20:06-20:15 and a bathroom selfie she sent at 20:10."},
+    {"id": "s7_confession", "round": 3, "by": "S7", "kind": "word", "forced": true, "path": "alibi", "text": "S7: 'I was on a call in the bathroom. S6 was not with me.'"},
+    {"id": "s2_names", "round": 3, "by": "S2", "kind": "word", "forced": true, "path": "witness", "text": "S2: 'The figure on the terrace was S6.'"},
+    {"id": "coded_note", "round": 3, "by": "public", "kind": "hard", "path": "motive", "text": "V's coded note about the forger."},
+    {"id": "code_key", "round": 3, "by": "S4", "kind": "hard", "forced": true, "path": "motive", "text": "S4's photo of V's code key: decoded, the note names S6."}
+  ]
 }

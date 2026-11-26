@@ -7,6 +7,8 @@ Tips from real runs:
 - Voice notes where people read each question aloud and ramble give far more than written answers. The best material comes from tangents: a running joke, a secret crush, a dream someone keeps mentioning.
 - Some people answer with someone interviewing them; that is fine and often richer.
 - Ask for a week; expect the last answers to arrive late.
+- **Swap casting:** change the opening line to "someone else will play a fictional version of you", and add a second vibe question after the first: _which kind of character would you enjoy playing?_ (same seven options). The first answer decides the slot of their character; the second helps pick who plays what.
+- The seven vibes map onto slots (e.g. the nervous one → the witness, the charmer → the killer or the unwitting alibi). Keep that mapping to yourself; the real slot names would spoil the structure.
 
 ---
 

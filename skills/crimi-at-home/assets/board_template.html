@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Board</title>
+<!--
+  Design board template for crimi-at-home. Self-contained: no external scripts or fonts, works offline.
+  PRIVATE once filled in: it holds the whole plot. Never show it to anyone who plays.
+
+  How to fill it:
+  1. Paste your game.json (the file check_game.py and logic.pl read) into <script id="game">.
+  2. Edit the BOARD object in the last <script>: story, slots, strings, triangles, rounds, paths,
+     clearing, consent, plan (room rectangles), events, locked/open.
+  Everything below is the fictional example from example_game.json.
+-->
+<style>
+:root{
+  --paper:#eef1f3; --card:#fff; --ink:#1d2a36; --muted:#5f6d78; --line:#c9d1d8;
+  --string:#b3261e; --tint:#f6e3e1; --hl:#fff1b8; --ok:#2f6b4f;
+  --display:"Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --body:Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141b22; --card:#1c252e; --ink:#e3e8ec; --muted:#93a0ab; --line:#33414d;
+  --string:#ff7a6e; --tint:#3a2422; --hl:#4a4120; --ok:#7cc4a0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141b22; --card:#1c252e; --ink:#e3e8ec; --muted:#93a0ab; --line:#33414d;
+  --string:#ff7a6e; --tint:#3a2422; --hl:#4a4120; --ok:#7cc4a0; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px;display:grid;gap:40px}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:.02em;text-transform:uppercase;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1}
+h2{font-size:1.5rem}
+h3{margin:0;font-family:var(--display);font-size:1.25rem}
+header{display:grid;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:16px}
+header p,section>p{margin:0;max-width:70ch;color:var(--muted)}
+.stamp{border:2px solid var(--string);color:var(--string);font:600 .72rem var(--mono);padding:2px 8px;transform:rotate(-2deg);width:max-content;letter-spacing:.08em}
+.lbl{font:600 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+section{display:grid;gap:14px;min-width:0}
+ol.story{margin:0;padding-left:1.4em;max-width:80ch;display:grid;gap:4px}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);overflow-x:auto}
+.box svg{display:block;width:100%;height:auto}
+.panel{background:var(--card);border:1px solid var(--line);padding:16px;display:grid;gap:8px;min-width:0}
+.panel p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 .8rem var(--mono);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px;cursor:pointer;border-radius:2px}
+.chip[aria-pressed="true"]{background:var(--string);border-color:var(--string);color:var(--card)}
+.chip:focus-visible,.node:focus-visible,.room:focus-visible{outline:2px solid var(--string);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font:.78rem var(--mono);color:var(--muted)}
+.legend i{display:inline-block;width:24px;border-top:3px solid var(--ink);vertical-align:middle;margin-right:6px}
+.legend i.s{border-top:2px solid var(--string)}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:middle;margin-right:6px}
+/* web */
+.node{cursor:pointer}
+.node circle{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.node.killer circle{stroke:var(--string);stroke-width:3.5}
+.node.victim circle{fill:var(--ink)}
+.node.victim text,.node.victim text.sub{fill:var(--card)}
+.node text{fill:var(--ink);font:600 13px var(--mono);text-anchor:middle;pointer-events:none}
+.node text.sub{font:400 11px var(--mono);fill:var(--muted)}
+.node.on circle{fill:var(--hl)}
+.edge{fill:none;stroke-linecap:round}
+.edge.couple{stroke:var(--ink);stroke-width:4}
+.edge.string{stroke:var(--string);stroke-width:2}
+.edge.vtie{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4;opacity:.6}
+.edge.hit{stroke:transparent;stroke-width:16;cursor:pointer}
+.dim .edge:not(.on):not(.hit),.dim .node:not(.on){opacity:.15}
+.tri{fill:var(--tint);opacity:0}
+.tri.on{opacity:.9}
+/* tables */
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+thead th{font:600 .72rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+tbody th{font:600 .82rem var(--mono);white-space:nowrap}
+td.on{background:var(--hl)}
+th small,td small{display:block;font-weight:400;color:var(--muted);font:.72rem var(--mono)}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--string);padding:14px;display:grid;gap:6px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.card.clear{border-top-color:var(--ok);cursor:default}
+.card[aria-pressed="true"]{background:var(--hl)}
+.card ol,.card ul{margin:0;padding-left:18px}
+.tag{font:600 .7rem var(--mono);text-transform:uppercase;color:var(--muted)}
+.tag.word{color:var(--string)}
+/* plan + timeline */
+.room{stroke:var(--ink);stroke-width:2;cursor:pointer}
+.room.on{stroke:var(--string);stroke-width:4}
+.rname{font:600 13px var(--mono);fill:var(--ink);pointer-events:none}
+.door{stroke:var(--card);stroke-width:6}
+.doordot{fill:var(--ink)}
+.dot circle{stroke:var(--ink);stroke-width:1.5;fill:var(--card);transition:transform .3s}
+.dot text{font:600 10px var(--mono);fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.dot.killer circle{stroke:var(--string);stroke-width:3}
+.dot.victim circle{fill:var(--ink)}
+.dot.victim text{fill:var(--card)}
+.tl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tl input{flex:1;min-width:200px;accent-color:var(--string)}
+.clock{font:600 1.4rem var(--mono)}
+.blk{stroke:var(--card);stroke-width:1}
+.blk-t{font:10px var(--mono);fill:#1d2a36;pointer-events:none}
+.lane-lab{font:600 12px var(--mono);fill:var(--ink)}
+.tick{font:10px var(--mono);fill:var(--muted);text-anchor:middle}
+.gridl{stroke:var(--line)}
+.now{stroke:var(--ink);stroke-width:2}
+.murder{stroke:var(--string);stroke-width:2;stroke-dasharray:5 3}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:700px){.cols{grid-template-columns:1fr}}
+.cols ol,.cols ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="stamp">PRIVATE: NEVER SHOW A PLAYER</span>
+  <h1 id="title">Case Board</h1>
+  <p id="subtitle"></p>
+</header>
+
+<section id="story">
+  <h2>The story in ten lines</h2>
+  <ol class="story" id="storyList"></ol>
+</section>
+
+<section id="consent">
+  <h2>What each character may hide</h2>
+  <p>From the consent interviews. ❤ love it, ✓ fine but light, ✗ rather not. Nothing goes in a character outside its row.</p>
+  <div class="box"><table id="consentTable"></table></div>
+</section>
+
+<section id="web">
+  <h2>The web</h2>
+  <p>Seven slots around the victim. Thick lines are real couples, red strings are secrets and tensions, dashed lines are ties to the victim. Every slot sits in at least two triangles; the killer has no more strings than anyone else. Pick a triangle, or tap a slot or a string.</p>
+  <div class="chips" id="triChips"></div>
+  <div class="two">
+    <div class="box"><svg id="webSvg" viewBox="0 0 640 600" role="img" aria-label="Relationship web of the suspect slots around the victim"></svg></div>
+    <div class="panel" id="webPanel" aria-live="polite"></div>
+  </div>
+  <div class="legend"><span><i></i>real couple</span><span><i class="s"></i>secret or tension</span><span style="color:var(--string)">red ring = killer slot</span></div>
+</section>
+
+<section id="rounds">
+  <h2>Rounds</h2>
+  <p>What each slot holds or must reveal per envelope. Pick a path or a clearing card below to highlight the cells it runs through.</p>
+  <div class="box"><table id="grid"></table></div>
+</section>
+
+<section id="paths">
+  <h2>Paths and clearing</h2>
+  <p>Three independent paths to the killer, none of them a single clue. Every innocent cleared, by a record where possible.</p>
+  <div class="cards" id="pathCards"></div>
+  <div class="cards" id="clearCards"></div>
+</section>
+
+<section id="home">
+  <h2>The home and the timeline</h2>
+  <p>The author's minute map; never printed. Players get landmarks, only records carry times. Drag the slider to move everyone; tap a room for its doors and sight lines.</p>
+  <div class="tl"><label class="lbl" for="slider">Minute</label><input type="range" id="slider" min="0" step="1"><output id="clock" class="clock"></output></div>
+  <div class="two">
+    <div class="box"><svg id="plan" role="img" aria-label="Floor plan with everyone's position at the chosen minute"></svg></div>
+    <div class="panel" id="planPanel" aria-live="polite"></div>
+  </div>
+  <div class="box"><svg id="lanes" role="img" aria-label="Timeline lanes: where each person is, minute by minute"></svg></div>
+  <div class="legend" id="roomLegend"></div>
+</section>
+
+<section id="log">
+  <h2>Decisions</h2>
+  <div class="cols">
+    <div><span class="lbl">Locked</span><ol id="locked"></ol></div>
+    <div><span class="lbl">Open</span><ul id="open"></ul></div>
+  </div>
+</section>
+</div>
+
+<script type="application/json" id="game">
+{
+  "_about": "Fictional example. A small flat; the victim is poisoned in the study at 20:10 by S6, who comes in from the terrace via the bedroom while S7 is in the bathroom. S2 sees S6 on the terrace at 20:12. The keys couples, paths and evidence feed scripts/logic.pl; check_game.py ignores them.",
+  "start": "20:00",
+  "end": 20,
+  "rooms": {
+    "hall": {"doors": ["lounge", "kitchen", "study", "bedroom", "bath"], "sees": ["study"]},
+    "lounge": {"doors": ["hall"], "sees": []},
+    "kitchen": {"doors": ["hall"], "sees": []},
+    "study": {"doors": ["hall", "terrace"], "sees": ["hall", "terrace"]},
+    "bedroom": {"doors": ["hall", "terrace"], "sees": ["terrace"]},
+    "terrace": {"doors": ["study", "bedroom"], "sees": ["study", "bedroom"]},
+    "bath": {"doors": ["hall"], "sees": []}
+  },
+  "victim": "V",
+  "killer": "S6",
+  "murder": {"room": "study", "minute": 10},
+  "window": [9, 11],
+  "hidden": [[6, 14]],
+  "witnesses": [["S2", 12]],
+  "timeline": {
+    "V": [[0, 8, "lounge", "Hosts drinks."], [8, 9, "hall", "Goes to the study."], [9, 20, "study", "Works; poisoned at 20:10."]],
+    "S1": [[0, 5, "lounge", "Drinks."], [5, 6, "hall", "To the kitchen."], [6, 20, "kitchen", "Cooks; oven timer photo at 20:10."]],
+    "S2": [[0, 11, "lounge", "Sofa."], [11, 12, "hall", "Fetches a scarf."], [12, 13, "bedroom", "Sees S6 on the terrace."], [13, 14, "hall", "Back."], [14, 20, "lounge", "Says nothing."]],
+    "S3": [[0, 20, "lounge", "Takes photos all evening."]],
+    "S4": [[0, 20, "lounge", "Argues with everyone."]],
+    "S5": [[0, 20, "lounge", "Calms S4 down."]],
+    "S6": [[0, 5, "lounge", "Drinks."], [5, 6, "hall", "Waits for S7."], [6, 7, "bedroom", "Slips through."], [7, 10, "terrace", "Waits in the dark."], [10, 11, "study", "Poisons the glass."], [11, 14, "terrace", "Back out."], [14, 15, "bedroom", "Crosses back."], [15, 20, "hall", "'I waited here all along.'"]],
+    "S7": [[0, 5, "lounge", "Drinks."], [5, 6, "hall", "To the bathroom."], [6, 15, "bath", "On a long call."], [15, 16, "hall", "Finds S6 waiting."], [16, 20, "lounge", "'S6 was with me.'"]]
+  },
+  "couples": [["S2", "S3"], ["S4", "S5"], ["S6", "S7"]],
+  "paths": {"witness": "S6", "alibi": "S6", "motive": "S6"},
+  "evidence": [
+    {"id": "death", "round": 1, "by": "public", "kind": "hard", "window": [0, 11], "text": "V dead at his desk, poison in his own glass; his smartwatch shows a heart-rate spike at 20:11."},
+    {"id": "nurse", "round": 2, "by": "S5", "kind": "word", "forced": true, "window": [9, 10], "text": "S5: 'It works fast, two minutes at most.'"},
+    {"id": "sofa_photo", "round": 2, "by": "S3", "kind": "hard", "forced": true, "places": [["S2", "lounge", 10], ["S3", "lounge", 10], ["S4", "lounge", 10], ["S5", "lounge", 10]], "text": "S3's sofa selfie, 20:10: S2, S3, S4 and S5 in the lounge."},
+    {"id": "oven_photo", "round": 2, "by": "S1", "kind": "hard", "forced": true, "places": [["S1", "kitchen", 10]], "text": "S1's photo of the oven timer at 20:10, S1's hand in the shot."},
+    {"id": "terrace_figure", "round": 2, "by": "S2", "kind": "word", "forced": true, "path": "witness", "text": "S2: 'From the bedroom I saw a silhouette on the terrace.'"},
+    {"id": "home_log", "round": 2, "by": "public", "kind": "hard", "path": "alibi", "text": "Home log: bedroom terrace door opened 20:06, closed 20:14."},
+    {"id": "call_screenshot", "round": 3, "by": "S7", "kind": "hard", "forced": true, "places": [["S7", "bath", 10]], "text": "S7's call log 20:06-20:15 and a bathroom selfie she sent at 20:10."},
+    {"id": "s7_confession", "round": 3, "by": "S7", "kind": "word", "forced": true, "path": "alibi", "text": "S7: 'I was on a call in the bathroom. S6 was not with me.'"},
+    {"id": "s2_names", "round": 3, "by": "S2", "kind": "word", "forced": true, "path": "witness", "text": "S2: 'The figure on the terrace was S6.'"},
+    {"id": "coded_note", "round": 3, "by": "public", "kind": "hard", "path": "motive", "text": "V's coded note about the forger."},
+    {"id": "code_key", "round": 3, "by": "S4", "kind": "hard", "forced": true, "path": "motive", "text": "S4's photo of V's code key: decoded, the note names S6."}
+  ]
+}
+</script>
+
+<script>
+const BOARD = {
+  title: "Case Board: the study",
+  subtitle: "Fictional example. Victor, a painter, hosts drinks and means to unmask, at the toast, the friend who sells forged copies of his paintings.",
+  people: {V:"Victor", S1:"Ada", S2:"Ben", S3:"Cleo", S4:"Dan", S5:"Eva", S6:"Finn", S7:"Gia"},
+  story: [
+    "Victor, a painter, hosts drinks at home. At the toast he means to unmask the friend who sells forged copies of his paintings.",
+    "At 20:08 he goes to the study to sign the exhibition catalogue. His glass goes with him.",
+    "Finn (the killer) tells Gia he'll wait for her in the hall; he slips through the bedroom onto the dark terrace instead.",
+    "At 20:10 he steps in from the terrace and drops poison into Victor's own glass while Victor signs.",
+    "Gia is in the bathroom on a long call with her bank about a loan she hides from Finn. She says \"Finn was with me\" and covers him without knowing.",
+    "Ben secretly sold Victor's vintage camera. He goes to the bedroom \"for his scarf\", really to put a lookalike back on the shelf, and sees a silhouette on the terrace.",
+    "Ada, Victor's partner, cooks; her oven-timer photo puts her in the kitchen. Her secret: she hid the exhibition contract she thinks is a bad deal.",
+    "Cleo photographs everything; her sofa selfie at 20:10 clears four people. Her secret: she is job-hunting with Victor's rival gallery.",
+    "Dan argued loudly with Victor tonight over a painting Victor won't sell him; Eva, a nurse, calms him and says the poison works fast, two minutes at most.",
+    "Three paths to Finn: Ben's sighting; Gia's call log with the home log; Victor's coded note with Dan's photo of the code key."
+  ],
+  consent: {
+    cols: ["Debt", "Theft or fraud", "Secret alliance", "Secret romance", "The killer", "Avoid"],
+    rows: {
+      S1: ["✓", "❤", "✓", "✗", "✓", "jokes about cooking"],
+      S2: ["❤", "✓", "✓", "✗", "✗", "work"],
+      S3: ["✓", "❤", "❤", "✓", "✓", "nothing"],
+      S4: ["✓", "✓", "✗", "✗", "✓", "being the loud one, if overdone"],
+      S5: ["✗", "✓", "❤", "✗", "✓", "addiction"],
+      S6: ["✓", "❤", "✓", "✗", "❤", "family"],
+      S7: ["❤", "✗", "✓", "✗", "✓", "secrets from the partner, unless agreed"]
+    }
+  },
+  slots: [
+    {id:"S1", role:"Spouse / heir", face:"Gains most from the death", secret:"Hid the exhibition contract", job:"Red herring; cleared by the oven photo in round 2"},
+    {id:"S2", role:"Witness", face:"Always short of money", secret:"Sold Victor's camera; puts a lookalike back", job:"Saw the killer; quiet because talking admits the swap"},
+    {id:"S3", role:"Insider", face:"Trusted, photographs everything", secret:"Job-hunting with the rival gallery", job:"Holds the photo that clears four people"},
+    {id:"S4", role:"Scapegoat", face:"Public fight with Victor", secret:"Lies about what the fight was about", job:"Looks guilty early; holds the code key"},
+    {id:"S5", role:"Catalyst", face:"Partner of S4, a nurse", secret:"Shares S4's grudge", job:"Narrows the window: \"two minutes at most\""},
+    {id:"S6", role:"Killer", face:"Spotless, helpful", secret:"Sells forged copies of Victor's paintings", job:"Hides behind S7's honest-sounding alibi"},
+    {id:"S7", role:"Unwitting alibi", face:"Partner of S6", secret:"A loan kept from S6", job:"Her lie protects the killer; breaks in round 3"}
+  ],
+  killer: "S6",
+  couples: [["S2","S3"], ["S4","S5"], ["S6","S7"]],
+  victimTie: {S1:"partner", S2:"borrowed his camera", S3:"photographs his work", S4:"wants a painting", S5:"S4's partner", S6:"old friend", S7:"friend"},
+  strings: [
+    {id:"a", a:"S1", b:"S6", t:"Old friends; Ada vouches for Finn."},
+    {id:"b", a:"S1", b:"S7", t:"Gia asked Ada to co-sign her loan."},
+    {id:"c", a:"S2", b:"S6", t:"Finn found the buyer for Ben's camera."},
+    {id:"d", a:"S3", b:"S6", t:"Cleo lent Finn her camera for 'reference photos' of Victor's work."},
+    {id:"e", a:"S1", b:"S4", t:"Dan thinks Ada talked Victor out of selling him the painting."},
+    {id:"f", a:"S1", b:"S5", t:"Eva knows Ada hid the contract."},
+    {id:"g", a:"S2", b:"S7", t:"Gia lent Ben money and wants it back."},
+    {id:"h", a:"S5", b:"S7", t:"Eva and Gia work at the same hospital."},
+    {id:"i", a:"S2", b:"S5", t:"Ben and Eva are old flatmates."},
+    {id:"j", a:"S3", b:"S4", t:"Cleo and Dan run the group's betting pool."},
+    {id:"k", a:"S4", b:"S6", t:"Dan kept the key to the cipher game he played with Victor and Finn."}
+  ],
+  triangles: [
+    {id:"T1", name:"The alibi", slots:["S1","S6","S7"]},
+    {id:"T2", name:"The camera", slots:["S2","S3","S6"]},
+    {id:"T3", name:"The painting", slots:["S1","S4","S5"]},
+    {id:"T4", name:"The debts", slots:["S2","S5","S7"]},
+    {id:"T5", name:"The cipher", slots:["S3","S4","S6"]}
+  ],
+  rounds: {
+    public: ["The death and the smartwatch spike", "Home log: bedroom terrace door 20:06-20:14", "Victor's coded note"],
+    S1: ["Found the body. Cover: cooking.", "Shows the oven photo.", "Confirms Gia's loan."],
+    S2: ["Cover: fetched a scarf.", "Admits a silhouette on the terrace.", "Confesses the camera; names Finn."],
+    S3: ["Cover: just taking photos.", "Shows the sofa selfie.", "Remembers Finn borrowed her camera."],
+    S4: ["Fought with Victor tonight.", "Explains the fight.", "Shows the code key photo."],
+    S5: ["Calms Dan; notices the glass.", "\"It works fast, two minutes at most.\"", "Presses Gia about the call."],
+    S6: ["\"I waited for Gia in the hall.\"", "Steers suspicion to Dan.", "Counter: \"Ben was the one in the bedroom.\""],
+    S7: ["\"Finn was with me.\"", "Keeps the call hidden.", "Shows the call log: Finn wasn't with her."]
+  },
+  paths: [
+    {id:"witness", name:"The witness", steps:["R2: Ben saw a silhouette on the terrace.", "R3: Ben names Finn (Finn counters)."], cells:[["S2",1],["S2",2]], note:"Corroborating once Ben is cleared."},
+    {id:"alibi", name:"The alibi gap", steps:["R2: home log, terrace door used.", "R3: Gia's call log; Finn was not with her."], cells:[["public",1],["S7",2]]},
+    {id:"motive", name:"The motive", steps:["R3: Victor's coded note.", "R3: Dan's photo of the code key names Finn."], cells:[["public",2],["S4",2]]}
+  ],
+  clearing: [
+    {who:"S1", how:"Oven-timer photo at 20:10: kitchen, two doors from the study.", kind:"hard", cells:[["S1",1]]},
+    {who:"S2", how:"Sofa selfie at 20:10.", kind:"hard", cells:[["S3",1]]},
+    {who:"S3", how:"Sofa selfie at 20:10 (she is in it).", kind:"hard", cells:[["S3",1]]},
+    {who:"S4", how:"Sofa selfie at 20:10.", kind:"hard", cells:[["S3",1]]},
+    {who:"S5", how:"Sofa selfie at 20:10.", kind:"hard", cells:[["S3",1]]},
+    {who:"S7", how:"Call log and a bathroom selfie sent at 20:10.", kind:"hard", cells:[["S7",2]]}
+  ],
+  // Floor plan: rectangles on a grid (any unit). Doors are drawn where two linked rooms share a wall.
+  plan: {
+    scale: 70,
+    rooms: {
+      terrace: [0, 0, 8, 1.4], bedroom: [0, 1.4, 4, 3.6], study: [4, 1.4, 4, 3.6],
+      hall: [0, 5, 8, 1.6], lounge: [0, 6.6, 3.6, 3.4], kitchen: [3.6, 6.6, 2.4, 3.4], bath: [6, 6.6, 2, 3.4]
+    },
+    colors: {lounge:"#9cc5a1", hall:"#e8d38c", study:"#e79a8f", bedroom:"#a9b7e0", terrace:"#c7a6d9", kitchen:"#f0b67a", bath:"#8fd0d8"}
+  },
+  events: {
+    5: "Ada goes to cook. Finn 'waits for Gia' in the hall; Gia goes to the bathroom.",
+    6: "Finn slips through the bedroom onto the terrace. The home log: terrace door opens.",
+    8: "Victor goes to the study to sign the catalogue.",
+    10: "Finn steps in from the terrace and poisons the glass. Cleo's sofa selfie; Ada's oven photo.",
+    11: "Smartwatch spike. Ben heads for the bedroom.",
+    12: "Ben sees a silhouette on the terrace.",
+    14: "Finn crosses back through the bedroom. Terrace door closes.",
+    15: "Gia comes out and finds Finn 'waiting' in the hall."
+  },
+  locked: [
+    "Victim: the host's character. All seven friends are suspects.",
+    "Real couples stay couples; casting by swap (nobody plays themselves or their partner).",
+    "Poison in the victim's own glass; the smartwatch pins the death.",
+    "Three envelope rounds, following the courses."
+  ],
+  open: [
+    "Can a searching player find the coded note in round 1? Hide it until round 3, or accept it.",
+    "Who keeps time: the host with a spoiler-free card and an evidence count per round."
+  ]
+};
+</script>
+
+<script>
+const GAME = JSON.parse(document.getElementById("game").textContent);
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const who = id => id === "public" ? "Public" : `${id} · ${BOARD.people[id] || ""}`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const clock = m => { const [h, mi] = GAME.start.split(":").map(Number); const t = h * 60 + mi + m; return String(Math.floor(t / 60) % 24).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); };
+
+// header, story, consent
+$("title").textContent = BOARD.title; document.title = "Case Board";
+$("subtitle").textContent = BOARD.subtitle;
+$("storyList").innerHTML = BOARD.story.map(s => `<li>${esc(s)}</li>`).join("");
+$("consentTable").innerHTML = `<thead><tr><th>Character</th>${BOARD.consent.cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
+  Object.entries(BOARD.consent.rows).map(([id, r]) => `<tr><th>${esc(who(id))}</th>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("") + "</tbody>";
+
+// the web
+const svg = $("webSvg"), cx = 320, cy = 300, R = 225, pos = {V: [cx, cy]}, nodes = {};
+BOARD.slots.forEach((s, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / BOARD.slots.length; pos[s.id] = [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+const triG = el("g", {}, svg), edgeG = el("g", {}, svg), nodeG = el("g", {}, svg);
+const triEls = BOARD.triangles.map(t => el("polygon", {class: "tri", points: t.slots.map(s => pos[s].join(",")).join(" ")}, triG));
+const edges = [
+  ...BOARD.slots.map(s => ({a: "V", b: s.id, cls: "vtie", t: BOARD.victimTie[s.id]})),
+  ...BOARD.couples.map(([a, b]) => ({a, b, cls: "couple", t: "Real couple"})),
+  ...BOARD.strings.map(s => ({a: s.a, b: s.b, cls: "string", t: s.t, id: s.id}))
+];
+edges.forEach(e => {
+  const p = {x1: pos[e.a][0], y1: pos[e.a][1], x2: pos[e.b][0], y2: pos[e.b][1]};
+  e.el = el("line", {...p, class: "edge " + e.cls}, edgeG);
+  if (e.cls !== "vtie") el("line", {...p, class: "edge hit"}, edgeG).addEventListener("click", () => showEdge(e));
+});
+[{id: "V"}, ...BOARD.slots].forEach(s => {
+  const g = el("g", {class: "node" + (s.id === "V" ? " victim" : "") + (s.id === BOARD.killer ? " killer" : ""), tabindex: 0, role: "button"}, nodeG);
+  el("circle", {cx: pos[s.id][0], cy: pos[s.id][1], r: 38}, g);
+  el("text", {x: pos[s.id][0], y: pos[s.id][1] - 2}, g).textContent = s.id;
+  el("text", {x: pos[s.id][0], y: pos[s.id][1] + 14, class: "sub"}, g).textContent = BOARD.people[s.id];
+  nodes[s.id] = g;
+  const go = () => s.id === "V" ? intro() : showSlot(s);
+  g.addEventListener("click", go);
+  g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(); } });
+});
+const panel = $("webPanel");
+function clearHL() { svg.classList.remove("dim"); svg.querySelectorAll(".on").forEach(x => x.classList.remove("on")); document.querySelectorAll("#triChips .chip").forEach(c => c.setAttribute("aria-pressed", "false")); }
+function hl(ids, es) { svg.classList.add("dim"); ids.forEach(i => nodes[i].classList.add("on")); es.forEach(e => e.el.classList.add("on")); }
+function showSlot(s) {
+  clearHL(); const es = edges.filter(e => e.a === s.id || e.b === s.id);
+  hl([s.id, ...es.map(e => e.a === s.id ? e.b : e.a)], es);
+  const tris = BOARD.triangles.filter(t => t.slots.includes(s.id)).map(t => t.id).join(", ");
+  const strs = BOARD.strings.filter(x => x.a === s.id || x.b === s.id);
+  panel.innerHTML = `<span class="lbl">${esc(s.id)} · ${esc(s.role)}</span><h3>${esc(BOARD.people[s.id])}</h3>
+    <p><b>Public face:</b> ${esc(s.face)}</p><p><b>Hides:</b> ${esc(s.secret)}</p><p><b>Job in the plot:</b> ${esc(s.job)}</p>
+    <p><b>Triangles:</b> ${esc(tris || "none (fix this)")} · <b>Strings:</b> ${strs.length}</p>`;
+}
+function showEdge(e) { clearHL(); hl([e.a, e.b], [e]); panel.innerHTML = `<span class="lbl">${e.cls === "couple" ? "Real couple" : "String " + esc(e.id)}</span><h3>${esc(who(e.a))} – ${esc(who(e.b))}</h3><p>${esc(e.t)}</p>`; }
+function intro() { clearHL(); panel.innerHTML = `<span class="lbl">How to read it</span><h3>Pick something</h3><p>Each triangle is a subplot of three slots; a confession inside it drags in two more people. Strings per slot: ${BOARD.slots.map(s => s.id + " " + BOARD.strings.filter(x => x.a === s.id || x.b === s.id).length).join(", ")}.</p>`; }
+BOARD.triangles.forEach((t, i) => {
+  const b = document.createElement("button"); b.className = "chip"; b.textContent = `${t.id} ${t.name}`; b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", () => {
+    const was = b.getAttribute("aria-pressed") === "true"; clearHL(); if (was) return intro();
+    b.setAttribute("aria-pressed", "true"); triEls[i].classList.add("on");
+    const es = edges.filter(e => e.cls !== "vtie" && t.slots.includes(e.a) && t.slots.includes(e.b)); hl(t.slots, es);
+    panel.innerHTML = `<span class="lbl">Triangle ${esc(t.id)}</span><h3>${esc(t.name)}</h3><ul>${es.map(e => `<li>${esc(who(e.a))} – ${esc(who(e.b))}: ${esc(e.t)}</li>`).join("")}</ul>`;
+  });
+  $("triChips").appendChild(b);
+});
+intro();
+
+// rounds grid, path and clearing cards
+const rows = ["public", ...BOARD.slots.map(s => s.id)];
+$("grid").innerHTML = `<thead><tr><th>Slot</th><th>Envelope 1</th><th>Envelope 2</th><th>Envelope 3</th></tr></thead><tbody>` +
+  rows.map(id => `<tr><th>${esc(who(id))}${id !== "public" ? `<small>${esc(BOARD.slots.find(s => s.id === id).role)}</small>` : ""}</th>` +
+    BOARD.rounds[id].map((c, r) => `<td data-cell="${id}-${r}">${esc(c)}</td>`).join("") + "</tr>").join("") + "</tbody>";
+function lightCells(cells, btn) {
+  const was = btn && btn.getAttribute("aria-pressed") === "true";
+  document.querySelectorAll("td.on").forEach(td => td.classList.remove("on"));
+  document.querySelectorAll(".card").forEach(c => c.setAttribute("aria-pressed", "false"));
+  if (was) return;
+  cells.forEach(([id, r]) => document.querySelector(`[data-cell="${id}-${r}"]`)?.classList.add("on"));
+  btn.setAttribute("aria-pressed", "true");
+}
+BOARD.paths.forEach(p => {
+  const b = document.createElement("button"); b.className = "card"; b.setAttribute("aria-pressed", "false");
+  b.innerHTML = `<span class="tag">Path</span><h3>${esc(p.name)}</h3><ol>${p.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>${p.note ? `<small>${esc(p.note)}</small>` : ""}`;
+  b.addEventListener("click", () => lightCells(p.cells, b)); $("pathCards").appendChild(b);
+});
+BOARD.clearing.forEach(c => {
+  const b = document.createElement("button"); b.className = "card clear"; b.setAttribute("aria-pressed", "false");
+  b.innerHTML = `<span class="tag ${c.kind === "word" ? "word" : ""}">Cleared by ${c.kind === "word" ? "word only" : "hard evidence"}</span><h3>${esc(who(c.who))}</h3><p>${esc(c.how)}</p>`;
+  b.addEventListener("click", () => lightCells(c.cells, b)); $("clearCards").appendChild(b);
+});
+
+// floor plan with doors where linked rooms share a wall
+const plan = $("plan"), S = BOARD.plan.scale, rects = BOARD.plan.rooms, pad = 20;
+const W = Math.max(...Object.values(rects).map(([x, , w]) => x + w)) * S, H = Math.max(...Object.values(rects).map(([, y, , h]) => y + h)) * S;
+plan.setAttribute("viewBox", `${-pad} ${-pad} ${W + 2 * pad} ${H + 2 * pad}`);
+const roomEls = {};
+Object.entries(rects).forEach(([id, [x, y, w, h]]) => {
+  const r = el("rect", {x: x * S, y: y * S, width: w * S, height: h * S, class: "room", tabindex: 0, role: "button", style: `fill:color-mix(in srgb, ${BOARD.plan.colors[id]} 45%, var(--card))`}, plan);
+  el("text", {x: x * S + 8, y: y * S + 18, class: "rname"}, plan).textContent = id;
+  roomEls[id] = r;
+  r.addEventListener("click", () => showRoom(id));
+  r.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); showRoom(id); } });
+});
+const seen = new Set();
+Object.entries(GAME.rooms).forEach(([a, info]) => (info.doors || []).forEach(b => {
+  const key = [a, b].sort().join("|"); if (seen.has(key) || !rects[a] || !rects[b]) return; seen.add(key);
+  const [ax, ay, aw, ah] = rects[a], [bx, by, bw, bh] = rects[b];
+  let p = null;
+  if (Math.abs(ax + aw - bx) < 1e-6 || Math.abs(bx + bw - ax) < 1e-6) { const x = Math.abs(ax + aw - bx) < 1e-6 ? bx : ax, y = (Math.max(ay, by) + Math.min(ay + ah, by + bh)) / 2; p = {x1: x * S, y1: (y - .3) * S, x2: x * S, y2: (y + .3) * S}; }
+  else if (Math.abs(ay + ah - by) < 1e-6 || Math.abs(by + bh - ay) < 1e-6) { const y = Math.abs(ay + ah - by) < 1e-6 ? by : ay, x = (Math.max(ax, bx) + Math.min(ax + aw, bx + bw)) / 2; p = {x1: (x - .3) * S, y1: y * S, x2: (x + .3) * S, y2: y * S}; }
+  if (!p) return; // rooms linked but not touching on the plan: fix the rectangles
+  el("line", {...p, class: "door"}, plan); el("circle", {cx: (p.x1 + p.x2) / 2, cy: (p.y1 + p.y2) / 2, r: 4, class: "doordot"}, plan);
+}));
+const lanesIds = [GAME.victim, ...Object.keys(GAME.timeline).filter(k => k !== GAME.victim)];
+const at = (id, m) => (GAME.timeline[id].find(([a, b]) => m >= a && m < b) || GAME.timeline[id].at(-1))[2];
+const dots = {};
+lanesIds.forEach(id => {
+  const g = el("g", {class: "dot" + (id === GAME.killer ? " killer" : "") + (id === GAME.victim ? " victim" : "")}, plan);
+  el("circle", {r: 17}, g); el("text", {}, g).textContent = id; el("title", {}, g).textContent = who(id); dots[id] = g;
+});
+const slider = $("slider"), pPanel = $("planPanel");
+slider.max = GAME.end - 1; slider.value = GAME.murder.minute;
+let room = null;
+function showRoom(id) { room = room === id ? null : id; draw(); }
+function draw() {
+  const m = +slider.value; $("clock").textContent = clock(m);
+  const byRoom = {};
+  lanesIds.forEach(id => (byRoom[at(id, m)] ||= []).push(id));
+  Object.entries(byRoom).forEach(([r, ids]) => { const [x, y, w, h] = rects[r]; ids.forEach((id, i) => {
+    const cols = Math.max(1, Math.floor(w * S / 42)), dx = x * S + 26 + (i % cols) * 42, dy = y * S + 44 + Math.floor(i / cols) * 40;
+    dots[id].querySelector("circle").setAttribute("cx", dx); dots[id].querySelector("circle").setAttribute("cy", Math.min(dy, (y + h) * S - 18));
+    dots[id].querySelector("text").setAttribute("x", dx); dots[id].querySelector("text").setAttribute("y", Math.min(dy, (y + h) * S - 18)); }); });
+  Object.entries(roomEls).forEach(([id, r]) => r.classList.toggle("on", id === room));
+  const ev = Object.keys(BOARD.events).map(Number).filter(k => k <= m).pop();
+  const rinfo = room ? GAME.rooms[room] : null;
+  pPanel.innerHTML = `<span class="lbl">${clock(m)}${m === GAME.murder.minute ? " · the murder" : ""}</span>` +
+    (ev !== undefined ? `<p><b>${clock(ev)}</b> ${esc(BOARD.events[ev])}</p>` : "") +
+    (rinfo ? `<h3>${esc(room)}</h3><p><b>Doors:</b> ${esc(rinfo.doors.join(", "))}</p><p><b>Sees:</b> ${esc((rinfo.sees || []).join(", ") || "nothing")}</p><p><b>Here now:</b> ${esc((byRoom[room] || []).map(who).join(", ") || "nobody")}</p>`
+      : `<ul>${lanesIds.map(id => `<li>${esc(who(id))}: ${esc(at(id, m))}</li>`).join("")}</ul>`);
+  const x = L0 + (m + .5) * PX; nowLine.setAttribute("x1", x); nowLine.setAttribute("x2", x);
+}
+
+// timeline lanes
+const lanes = $("lanes"), LW = 860, L0 = 96, PX = (LW - L0 - 26) / GAME.end, LH = 34;
+lanes.setAttribute("viewBox", `0 0 ${LW} ${lanesIds.length * LH + 30}`);
+for (let m = 0; m <= GAME.end; m += 2) { const x = L0 + m * PX; el("line", {x1: x, y1: 18, x2: x, y2: lanesIds.length * LH + 22, class: "gridl"}, lanes); el("text", {x, y: 12, class: "tick"}, lanes).textContent = clock(m); }
+lanesIds.forEach((id, i) => {
+  const y = 22 + i * LH;
+  el("text", {x: 4, y: y + LH / 2 + 2, class: "lane-lab"}, lanes).textContent = who(id);
+  GAME.timeline[id].forEach(([a, b, r, txt]) => {
+    const g = el("g", {}, lanes), w = (b - a) * PX;
+    el("rect", {x: L0 + a * PX, y: y + 3, width: w, height: LH - 8, rx: 3, class: "blk", style: `fill:${BOARD.plan.colors[r]}`}, g);
+    if (w > 44) el("text", {x: L0 + a * PX + 4, y: y + LH / 2 + 2, class: "blk-t"}, g).textContent = r;
+    el("title", {}, g).textContent = `${who(id)} · ${clock(a)}-${clock(b)} · ${r}: ${txt}`;
+  });
+});
+const mx = L0 + (GAME.murder.minute + .5) * PX;
+el("line", {x1: mx, y1: 16, x2: mx, y2: lanesIds.length * LH + 24, class: "murder"}, lanes);
+const nowLine = el("line", {y1: 16, y2: lanesIds.length * LH + 24, class: "now"}, lanes);
+$("roomLegend").innerHTML = Object.entries(BOARD.plan.colors).map(([k, c]) => `<span><b style="background:${c}"></b>${esc(k)}</span>`).join("") + `<span style="color:var(--string)">dashed red = the murder minute</span>`;
+slider.addEventListener("input", draw); draw();
+
+// decisions
+$("locked").innerHTML = BOARD.locked.map(s => `<li>${esc(s)}</li>`).join("");
+$("open").innerHTML = BOARD.open.map(s => `<li>${esc(s)}</li>`).join("");
+</script>
+</body>
+</html>
