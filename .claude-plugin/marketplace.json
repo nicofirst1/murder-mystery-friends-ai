@@ -1,0 +1,11 @@
+{
+  "name": "crimi-at-home",
+  "owner": { "name": "Nicolò Brandizzi" },
+  "plugins": [
+    {
+      "name": "crimi-at-home",
+      "source": "./",
+      "description": "Co-write a murder mystery dinner about your real friends, in your real home."
+    }
+  ]
+}
