@@ -1,4 +1,4 @@
-# crimi-at-home
+# murder-mystery-at-home
 
 A Claude skill for writing a murder mystery dinner about **your real friends, in your real home**, where each friend plays a fictional version of themselves (or of another friend) and the night of the party is the night of the murder.
 
@@ -19,19 +19,19 @@ It has been used for one real party so far (seven friends, November 2026). Lesso
 In Claude Code:
 
 ```
-/plugin marketplace add nicofirst1/crimi-at-home
-/plugin install crimi-at-home@crimi-at-home
+/plugin marketplace add nicofirst1/murder-mystery-friends-ai
+/plugin install murder-mystery-at-home@murder-mystery-friends-ai
 ```
 
-Or copy `skills/crimi-at-home/` into your skills folder. Then ask Claude for a murder mystery about your friends. The workflow lives in [`skills/crimi-at-home/SKILL.md`](skills/crimi-at-home/SKILL.md).
+Or copy `skills/murder-mystery-at-home/` into your skills folder. Then ask Claude for a murder mystery about your friends. The workflow lives in [`skills/murder-mystery-at-home/SKILL.md`](skills/murder-mystery-at-home/SKILL.md).
 
 ```bash
-python3 skills/crimi-at-home/scripts/check_game.py skills/crimi-at-home/assets/example_game.json
-swipl skills/crimi-at-home/scripts/logic.pl
+python3 skills/murder-mystery-at-home/scripts/check_game.py skills/murder-mystery-at-home/assets/example_game.json
+swipl skills/murder-mystery-at-home/scripts/logic.pl
 uv run --with pytest --with markdown pytest tests
 ```
 
-`check_game.py` is plain Python (no dependencies); `logic.pl` needs [SWI-Prolog](https://www.swi-prolog.org/) (`brew install swi-prolog`). Printing envelopes and public cards needs `markdown` and `weasyprint`: see `scripts/make_pdf.py`. Open `skills/crimi-at-home/assets/board_template.html` in a browser to see the board.
+`check_game.py` is plain Python (no dependencies); `logic.pl` needs [SWI-Prolog](https://www.swi-prolog.org/) (`brew install swi-prolog`). Printing envelopes and public cards needs `markdown` and `weasyprint`: see `scripts/make_pdf.py`. Open `skills/murder-mystery-at-home/assets/board_template.html` in a browser to see the board.
 
 ## Credits and license
 

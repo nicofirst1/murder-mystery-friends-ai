@@ -5,7 +5,7 @@
 #   out/share/  everything sent digitally (group chat, private messages, the speaker)
 #   out/.build/ intermediate files, never opened
 TITLE="Murder in the Example Street"
-SKILL="$HOME/path/to/skills/crimi-at-home/scripts"   # the skill's scripts folder
+SKILL="$HOME/path/to/skills/murder-mystery-at-home/scripts"   # the skill's scripts folder
 
 set -e
 cd "$(dirname "$0")"

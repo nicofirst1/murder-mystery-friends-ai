@@ -8,7 +8,7 @@ import json
 import sys
 from pathlib import Path
 
-SKILL = Path(__file__).resolve().parent.parent / "skills" / "crimi-at-home"
+SKILL = Path(__file__).resolve().parent.parent / "skills" / "murder-mystery-at-home"
 sys.path.insert(0, str(SKILL / "scripts"))
 from check_game import check  # noqa: E402
 

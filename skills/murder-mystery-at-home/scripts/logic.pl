@@ -1,4 +1,4 @@
-% logic.pl: a two-layer logic check for a crimi-at-home game (SWI-Prolog).
+% logic.pl: a two-layer logic check for a murder-mystery-at-home game (SWI-Prolog).
 %
 % USAGE:   swipl scripts/logic.pl [game.json]
 %          With no argument it checks ../assets/example_game.json. Exit code 1 if any check FAILs.

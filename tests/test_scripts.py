@@ -11,7 +11,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-SKILL = Path(__file__).resolve().parent.parent / "skills" / "crimi-at-home"
+SKILL = Path(__file__).resolve().parent.parent / "skills" / "murder-mystery-at-home"
 sys.path.insert(0, str(SKILL / "scripts"))
 from make_public_cards import split_cards  # noqa: E402
 import make_documents as docs  # noqa: E402

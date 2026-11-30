@@ -1,4 +1,4 @@
-"""Deterministic logic check for a crimi-at-home game (stdlib only).
+"""Deterministic logic check for a murder-mystery-at-home game (stdlib only).
 
 Usage: python3 check_game.py game.json      (exit 1 if problems)
 

@@ -1,9 +1,9 @@
 ---
-name: crimi-at-home
+name: murder-mystery-at-home
 description: Co-write a murder mystery dinner about your real friends, set in your real home, where each friend plays a fictional version of themselves or of another friend. Consent interviews first, then archetypes, story and casting, a minute timeline checked in code, a clue table that decides the three envelope rounds, a Prolog deduction check per round, and blind solvers. Use when someone wants to write a murder mystery / crimi dinner / whodunit party starring their own friends or family, at their own place.
 ---
 
-# Crimi at home
+# Murder mystery at home
 
 A murder mystery where the suspects are fictional versions of your friends, the crime scene is your home, and the night of the party is the night of the murder. The host writes it with you and plays the victim (or stays out). Nobody at the table knows the solution until a sealed envelope is opened at the end.
 

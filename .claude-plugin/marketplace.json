@@ -1,9 +1,9 @@
 {
-  "name": "crimi-at-home",
+  "name": "murder-mystery-friends-ai",
   "owner": { "name": "Nicolò Brandizzi" },
   "plugins": [
     {
-      "name": "crimi-at-home",
+      "name": "murder-mystery-at-home",
       "source": "./",
       "description": "Co-write a murder mystery dinner about your real friends, in your real home."
     }
