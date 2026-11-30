@@ -6,7 +6,7 @@ You and Claude co-write it over a week or so:
 
 1. **Consent interviews.** Every friend says what their character may hide (debt? a secret romance? the killer?) and what is off limits. Nothing goes in a character without it.
 2. **A skeleton** of seven role slots (spouse, witness, insider, scapegoat, catalyst, killer, unwitting alibi), triangles of secrets and a small non-murder secret for every innocent.
-3. **Your home as the crime scene.** A floor plan, who can see whom, a minute-by-minute timeline of the half hour before the body is found.
+3. **Your home as the crime scene.** A floor plan, who can see whom from where, and a minute-by-minute timeline around the murder.
 4. **Three envelope rounds**, decided in a clue table. No detective, no game master: a sealed solution at the end. People speak in landmarks, only records carry times. Physical goals in the real flat ("take back your item from the bedroom drawer unseen").
 5. **Layered quality checks:** a Python checker for doors, sight lines and opportunity; a Prolog check of what the table can deduce after each round (who is still standing, independent paths, dead clues); review sub-agents; blind solver agents per round; a simulated table, then one human blind reader.
 6. **A visual design board** (one offline HTML page) and public character cards each friend can veto.
