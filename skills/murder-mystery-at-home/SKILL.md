@@ -50,7 +50,7 @@ Slots, strings, triangles, decoy crimes, clue paths, rounds: `references/method.
 
 ### 4. Place it in the home
 
-Floor plan with doors, which doors are shut at a party, what each room can see. Pick the scene and the central object (something real the victim owns, played big and silly). The murder happens ~30 minutes before the game; the timeline covers that pre-party minute by minute. Put it in `game.json` (see `assets/example_game.json`).
+Floor plan with doors, which doors are shut at a party, what each room can see. Pick the scene and the central object (something real the victim owns, played big and silly). The murder happens before the game starts (about 30 minutes before the guests arrive worked well); the timeline covers that stretch minute by minute. Put it in `game.json` (see `assets/example_game.json`).
 
 ### 5. Interviews, then archetypes, then story, then casting
 

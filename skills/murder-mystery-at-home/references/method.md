@@ -48,7 +48,7 @@ Every innocent hides something non-lethal that makes them lie, act guilty, and l
 
 ## Timeline
 
-- Minute-by-minute lanes for every suspect and the victim, ~30 minutes before the body is found. Each lane only describes what happens in that block (no future leaks).
+- Minute-by-minute lanes for every suspect and the victim, covering the stretch before the body is found (about 30 minutes worked well). Each lane only describes what happens in that block (no future leaks).
 - Every move goes through a real door; check it with `scripts/check_game.py`.
 - Know who could see whom: closed doors at parties, glass doors, corners hidden from the hallway, a straight line of open doors that lets one room see far, darkness outside in winter.
 - A reconstruction game: nobody acts the movements out; each player reads their part, told in landmarks, not minutes.
