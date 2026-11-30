@@ -65,9 +65,9 @@ PROFILE_CSS = """
     font: 7pt "Avenir Next", "Helvetica Neue", Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #8a8f98; } }
 @page :first { margin-top: 0; }
 body { font-size: 10.5pt; }
-.band { height: 11mm; padding: 4mm 18mm 0; box-sizing: border-box; display: flex; justify-content: space-between; }
+.band { height: 11mm; padding: 4mm 15mm 0; box-sizing: border-box; display: flex; justify-content: space-between; }
 .band .kicker { color: #d9c49a; }
-.head { margin: 12mm 18mm 0; display: flex; gap: 8mm; align-items: flex-end; border-bottom: .4mm solid var(--gold); padding-bottom: 6mm; }
+.head { margin: 10mm 15mm 0; display: flex; gap: 8mm; align-items: flex-end; border-bottom: .4mm solid var(--gold); padding-bottom: 6mm; }
 .head .photo, .head .ph { width: 38mm; height: 48mm; flex: none; box-sizing: border-box; }
 .head img { width: 100%%; height: 100%%; object-fit: cover; display: block; }
 .head h1 { font-size: 38pt; margin-top: 2mm; }
@@ -100,7 +100,7 @@ body { font-size: %(font)spt; }
 
 CARD_CSS = """
 @page { size: A4; margin: 0; }
-body { font-size: 9.2pt; line-height: 1.4; }
+body { font-size: 10pt; line-height: 1.4; }
 table { width: 210mm; height: 294mm; border-collapse: collapse; table-layout: fixed; break-after: page; }
 table:last-child { break-after: auto; }
 td { width: 105mm; height: 147mm; padding: 0; border: .25mm dashed #b9b4a8; vertical-align: top; }
@@ -110,15 +110,15 @@ td { width: 105mm; height: 147mm; padding: 0; border: .25mm dashed #b9b4a8; vert
 .who .photo, .who .ph { width: 25mm; height: 32mm; flex: none; box-sizing: border-box; }
 .who .ph { font-size: 22pt; }
 .who img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.who h1 { font-size: 26pt; }
-.lead { font-style: italic; font-size: 10pt; color: var(--red); margin: 0 0 .8em; }
+.who h1 { font-size: 28pt; }
+.lead { font-style: italic; font-size: 10.8pt; color: var(--red); margin: 0 0 .8em; }
 .lead p { margin: 0; }
 .card em { color: var(--mute); }
 .card ul { padding-left: 1.1em; }
 .setting { background: var(--ink); color: #f1ead9; border-bottom: 1.5mm solid var(--gold); }
 .setting h1 { font-size: 30pt; margin: 4mm 0 5mm; color: white; }
 .setting .kicker { color: #d9c49a; }
-.setting p { font-size: 11pt; line-height: 1.55; }
+.setting p { font-size: 12pt; line-height: 1.55; }
 .hero { margin: -9mm -9mm 5mm; height: 42mm; overflow: hidden; border-bottom: 1mm solid var(--gold); }
 .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
 """
@@ -130,18 +130,18 @@ ENV_CSS = """
 @page { size: A4; margin: 0 0 16mm 0; background: var(--paper);
   @bottom-center { content: "%(title)s  ·  open only when the host says so"; font: 7pt "Avenir Next", Arial, sans-serif;
     letter-spacing: .12em; text-transform: uppercase; color: #8a8f98; } }
-body { font-size: 11pt; }
+body { font-size: 17pt; line-height: 1.45; }
 .env { break-after: page; } .env:last-child { break-after: auto; }
-.band { height: 11mm; padding: 4mm 18mm 0; box-sizing: border-box; display: flex; justify-content: space-between; }
+.band { height: 11mm; padding: 4mm 15mm 0; box-sizing: border-box; display: flex; justify-content: space-between; }
 .band .kicker { color: #d9c49a; }
-.head { margin: 12mm 18mm 0; border-bottom: .4mm solid var(--gold); padding-bottom: 5mm; display: flex; align-items: flex-end; justify-content: space-between; }
-.head h1 { font-size: 34pt; } .head .round { font: 10pt "Avenir Next", Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
-.body { margin: 7mm 18mm 0; }
+.head { margin: 10mm 15mm 0; border-bottom: .4mm solid var(--gold); padding-bottom: 5mm; display: flex; align-items: flex-end; justify-content: space-between; }
+.head h1 { font-size: 40pt; } .head .round { font: 12pt "Avenir Next", Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
+.body { margin: 7mm 15mm 0; }
 .body p > strong:first-child { color: var(--red); }
 .body ul { background: white; border: .3mm solid var(--gold); border-left: 1.6mm solid var(--red); padding: 3mm 5mm 2mm 9mm; margin: 2mm 0 5mm; }
-.qrs { margin: 6mm 18mm 0; display: flex; flex-wrap: wrap; gap: 6mm; }
-.qr { width: 38mm; text-align: center; font: 8pt "Avenir Next", Arial, sans-serif; color: var(--mute); }
-.qr svg, .qr .todo { width: 38mm; height: 38mm; display: block; background: white; border: .3mm solid var(--gold); box-sizing: border-box; }
+.qrs { margin: 6mm 15mm 0; display: flex; flex-wrap: wrap; gap: 6mm; }
+.qr { width: 52mm; text-align: center; font: 10pt "Avenir Next", Arial, sans-serif; color: var(--mute); }
+.qr svg, .qr .todo { width: 52mm; height: 52mm; display: block; background: white; border: .3mm solid var(--gold); box-sizing: border-box; }
 .qr .todo { display: flex; align-items: center; justify-content: center; color: var(--red); font-size: 8pt; border-style: dashed; }
 @page back { margin: 0; @bottom-center { content: none; } }
 .back { page: back; break-after: page; } .back:last-child { break-after: auto; }
@@ -194,6 +194,24 @@ def photo(name: str, photos: Path) -> str:
     return f'<div class="ph">{html.escape(initials)}</div>'
 
 
+# Print versions: the cream fills the whole sheet, but text, bands and photos sit 6-8 mm inside the edge, which office
+# printers can't reach, so a print at 100% cuts nothing (only a thin white rim, unless printed on cream paper).
+# Screen versions (--screen) put everything edge to edge.
+PRINT = {
+    "profiles": "@page { margin: 8mm 8mm 18mm 8mm; } @page :first { margin-top: 8mm; } .band { padding: 4mm 7mm 0; }"
+                " .head { margin: 10mm 7mm 0; } .intro, .main, .panels { margin-left: 10mm; margin-right: 10mm; }",
+    "rules": "@page { margin: 8mm 8mm 14mm 8mm; } .band .kicker { left: 12mm; } .title, .rules { margin-left: 12mm; margin-right: 12mm; }",
+    "cards": "@page { margin: 6mm; } table { width: 198mm; height: 283mm; } td { width: 99mm; height: 141mm; }"
+             " .card { height: 141mm; } body { font-size: 9.2pt; margin: 0; } .lead { font-size: 10pt; }",
+    "envelopes": "@page { margin: 8mm 8mm 16mm 8mm; } .band { padding: 4mm 7mm 0; } .head, .body, .qrs { margin-left: 7mm; margin-right: 7mm; }",
+    "tags": "",
+}
+
+
+def paper(kind: str, screen: bool) -> str:
+    return "" if screen else "@page { background: var(--paper); } " + PRINT[kind]
+
+
 def write(body: str, css: str, out: Path, base: str = ".") -> int:
     from weasyprint import HTML
 
@@ -235,24 +253,25 @@ def profile_html(name: str, intro: str, body: str, photos: Path, title: str) -> 
 <div class="intro">{md(intro)}</div><div class="main">{md(main.strip())}</div><div class="panels">{panels}</div>"""
 
 
-def make_profiles(src: Path, out_dir: Path, photos: Path, title: str) -> None:
+def make_profiles(src: Path, out_dir: Path, photos: Path, title: str, screen: bool = False) -> None:
     intro, people = parse_profiles(src.read_text(encoding="utf-8"))
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, player, body in people:
-        write(profile_html(name, intro, body, photos, title), PROFILE_CSS % {"title": title}, out_dir / f"for_{slug(player)}.pdf", str(src.parent))
+        write(profile_html(name, intro, body, photos, title), PROFILE_CSS % {"title": title} + paper("profiles", screen), out_dir / f"for_{slug(player)}.pdf", str(src.parent))
 
 
 # --- rules ----------------------------------------------------------------------------------
 
-def make_rules(src: Path, out: Path, header: Path | None, title: str, kicker: str = "A murder mystery dinner") -> None:
+def make_rules(src: Path, out: Path, header: Path | None, title: str, kicker: str = "A murder mystery dinner",
+               screen: bool = False) -> None:
     text = src.read_text(encoding="utf-8")
     text = text[re.search(r"^## ", text, re.M).start():]
     img = f'<img src="{header.resolve().as_uri()}">' if header and header.exists() else ""
     if header and not header.exists():
         print(f"header image {header} not found, using the plain band", file=sys.stderr)
     body = f'<div class="band">{img}<span class="kicker">{html.escape(kicker)}</span></div><div class="title"><h1>{html.escape(title)}</h1></div><div class="rules">{md(text)}</div>'
-    for font in (11, 10.5, 10, 9.5, 9, 8.5):  # shrink until it is one page
-        if write(body, RULES_CSS % {"font": font}, out, str(src.parent)) == 1:
+    for font in (13, 12.5, 12, 11.5, 11, 10.5, 10, 9.5, 9, 8.5):  # the largest size that fits one page
+        if write(body, RULES_CSS % {"font": font} + paper("rules", screen), out, str(src.parent)) == 1:
             return
     sys.exit("rules do not fit one page even at 8.5pt: shorten the text")
 
@@ -290,7 +309,7 @@ def make_cards(src: Path, out: Path, photos: Path, title: str, header: Path | No
         write("".join(cells), CARD_CSS + SCREEN_CSS, out, str(src.parent))
         return
     cells += [""] * (-len(cells) % 4)
-    write(grid(cells, 4, 2), CARD_CSS, out, str(src.parent))
+    write(grid(cells, 4, 2), CARD_CSS + paper("cards", False), out, str(src.parent))
 
 
 def grid(cells: list[str], per_sheet: int, cols: int) -> str:
@@ -305,7 +324,7 @@ def make_tags(src: Path, out: Path, photos: Path) -> None:
         size = 38 if len(name) <= 5 else 32 if len(name) <= 7 else 25 if len(name) <= 10 else 18
         cells.append(f'<div class="tag">{photo(name, photos)}<h1 style="font-size:{size}pt">{html.escape(name)}</h1></div>')
     cells += [""] * (-len(cells) % 10)
-    write(grid(cells, 10, 2), TAG_CSS, out, str(src.parent))
+    write(grid(cells, 10, 2), TAG_CSS + paper("tags", False), out, str(src.parent))
 
 
 # --- envelopes ------------------------------------------------------------------------------
@@ -353,7 +372,7 @@ def make_envelopes(src: Path, out_dir: Path, title: str) -> None:
         pages = [envelope_html(name, n, lab.strip(" ·()"), b.strip().rstrip("-").strip(), title) + envelope_back(name, n, title)
                  for n, lab, b in zip(envs[1::3], envs[2::3], envs[3::3])]
         if pages:
-            write("".join(pages), ENV_CSS % {"title": title}, out_dir / f"for_{slug(player)}_envelopes.pdf", str(src.parent))
+            write("".join(pages), ENV_CSS % {"title": title} + paper("envelopes", False), out_dir / f"for_{slug(player)}_envelopes.pdf", str(src.parent))
 
 
 if __name__ == "__main__":
@@ -365,13 +384,13 @@ if __name__ == "__main__":
     ap.add_argument("--header", type=Path)
     ap.add_argument("--title", default=None)
     ap.add_argument("--name", help="rules: the mystery's name, shown on the header band")
-    ap.add_argument("--screen", action="store_true", help="cards: one card per page, for phones")
+    ap.add_argument("--screen", action="store_true", help="screen version (cream, edge to edge); cards: also one card per page, for phones")
     a = ap.parse_args()
     photos = a.photos or a.src.resolve().parent.parent / "assets" / "photos"
     if a.kind == "profiles":
-        make_profiles(a.src, a.out, photos, a.title or "Murder mystery dinner")
+        make_profiles(a.src, a.out, photos, a.title or "Murder mystery dinner", a.screen)
     elif a.kind == "rules":
-        make_rules(a.src, a.out, a.header, a.title or "Party rules", a.name or "A murder mystery dinner")
+        make_rules(a.src, a.out, a.header, a.title or "Party rules", a.name or "A murder mystery dinner", a.screen)
     elif a.kind == "envelopes":
         make_envelopes(a.src, a.out, a.title or "Murder mystery dinner")
     elif a.kind == "tags":

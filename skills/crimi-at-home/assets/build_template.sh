@@ -25,8 +25,9 @@ $PY $SKILL/make_pdf.py text/sealed_solution.md $P/sealed_solution.pdf
 
 $PY $SKILL/make_public_cards.py text/public_descriptions.md $S/veto
 $DOC cards text/public_descriptions.md $S/cards_group.pdf --photos assets/photos --header assets/header.jpg --screen --title "$TITLE"
-$DOC profiles text/character_profiles.md $S/profiles --photos assets/photos --title "$TITLE"
-cp $P/rules.pdf $S/rules.pdf
+$DOC profiles text/character_profiles.md $S/profiles --photos assets/photos --title "$TITLE" --screen
+$DOC profiles text/character_profiles.md $P/profiles --photos assets/photos --title "$TITLE"
+$DOC rules text/party_rules.md $S/rules.pdf --header assets/header.jpg --name "$TITLE" --screen
 
 # Evidence. Finished pictures sit at the top of assets/evidence/ and are copied as they are; pieces used only
 # inside another item sit in assets/evidence/parts/. Code-built items: src/evidence/NN_slug.html, or a
