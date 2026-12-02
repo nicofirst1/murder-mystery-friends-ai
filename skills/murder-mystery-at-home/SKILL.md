@@ -23,7 +23,7 @@ You are the co-writer. **Propose, never decide for the host.** They know their f
 ## Casting
 
 - **Self-play:** everyone plays a fictional version of themselves. No translation step ("you play Alex, so when someone asks Alex..."), and a reconstruction game reads naturally. The risk, secrets on your own face, is handled by the consent interview.
-- **Swap:** friends play each other. Nobody plays their own character or their partner's (in-jokes between partners turn into jabs). Impressions are the fun. Two layers: the **character** (based on a friend; their consent and traits decide the slot) and the **actor** (who plays it; their "how I like to play" answers decide: can they lie, spotlight or quiet). Each friend learns only their own role, privately. Mind the actor who plays a long liar but says they can't lie.
+- **Swap:** friends play each other. Nobody plays their own character or their partner's (in-jokes between partners turn into jabs). Impressions are the fun. Two layers: the **character** (based on a friend; their consent and traits decide the slot) and the **actor** (who plays it; their "how I like to play" answers decide: can they lie, spotlight or quiet). Each friend learns only their own role, privately. Mind the actor who plays a long liar but says they can't lie. A killer in swap casting has two jobs (impersonate and deflect), so give that actor the simplest character.
 
 Ask the host, the guest of honour and, if you have one, the blind reader for a gut pick. The choice can stay open until casting, because the skeleton works for both.
 
@@ -61,7 +61,7 @@ Floor plan with doors, which doors are shut at a party, what each room can see. 
 
 ### 6. Decide the rounds in the clue table
 
-Every piece of evidence gets a row: what it shows, who brings it, forced or optional, the round, the path, what it does. Copy the rows into the `evidence` block of `game.json`. Envelope rules: `references/envelopes.md`.
+Give every player a secret second objective, and make some of them silly: they were the favourite part. Keep character texts short. Every piece of evidence gets a row: what it shows, who brings it, forced or optional, the round, the path, what it does. Copy the rows into the `evidence` block of `game.json`. Envelope rules: `references/envelopes.md`.
 
 ### 7. Check: `references/quality.md`
 
@@ -114,6 +114,11 @@ production/
 ### 9. The night
 
 Stage the home like the fiction (the heat, the coats on the bed, the item in the drawer). Rounds can follow the courses. The host runs it with the spoiler-free host card and the evidence count per round.
+
+- **Open with introductions, before round 1.** The host sets the scene (why everyone is together, the announcement) and each player says who they are playing. Without it the table starts lost.
+- **Say the truth rule out loud.** Only the evidence is hard truth. A character sheet and envelopes are what happened to you: you cannot contradict them, but you may lie about them. Questions about your character go to the host privately, never in front of the group.
+- **Plan a break after round 2.** Without one nobody leaves the room, so location evidence goes unused.
+- **Expect a double bluff.** A killer who looks too obvious gets dismissed by the table. Add misleading traces and alibis that break for reasons unrelated to the murder.
 
 ## Files
 
