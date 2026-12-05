@@ -12,7 +12,7 @@ You and Claude co-write it over a week or so:
 6. **A visual design board** (one offline HTML page) and public character cards each friend can veto.
 7. **A production kit:** one build command turns the markdown into a styled print set (character profiles, rules, name tags, double-sided envelopes, phone versions to send), evidence built in code so times and numbers come out exact, QR codes, and a free local voice line for the opening announcement.
 
-It has been used for one real party so far (seven friends, November 2026). Lessons from that night are being folded back in.
+It has been used for one real party so far (seven friends, November 2026), and the lessons from that night are folded in. The story of how it was built, and what the AI was and wasn't good for, is in the blog post [My friends murdered me for my wife's birthday](https://nicolobrandizzi.com/blog/murder-mystery/).
 
 ## Use it
 
